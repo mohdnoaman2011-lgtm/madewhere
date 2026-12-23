@@ -7,17 +7,35 @@ class GreenBackground extends StatelessWidget {
 
   final Widget child;
 
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(1, -0.6),
-          radius: 1.3,
-          colors: [Color(0xFF0E5C41), kBg],
+  Widget _glow(Alignment alignment, Color color) {
+    return Align(
+      alignment: alignment,
+      child: Container(
+        width: 360,
+        height: 360,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color, color.withValues(alpha: 0)],
+          ),
         ),
       ),
-      child: SizedBox.expand(child: SafeArea(child: child)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: kBg,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          _glow(const Alignment(2.2, -0.7), const Color(0x8C10B981)),
+          _glow(const Alignment(-2.4, 0.3), const Color(0x662DD4BF)),
+          _glow(const Alignment(1.6, 1.2), const Color(0x4484CC16)),
+          SafeArea(child: child),
+        ],
+      ),
     );
   }
 }

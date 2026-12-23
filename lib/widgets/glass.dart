@@ -2,7 +2,13 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 class Glass extends StatelessWidget {
-  const Glass({super.key, required this.child});
+  const Glass({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(20),
+  });
+
+  final EdgeInsets padding;
 
   final Widget child;
 
@@ -15,7 +21,7 @@ class Glass extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(20),
+          padding: padding,
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.07),
             borderRadius: radius,
