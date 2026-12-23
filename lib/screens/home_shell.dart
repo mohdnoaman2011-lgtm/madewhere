@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/history.dart';
 import '../core/theme.dart';
+import '../widgets/glass.dart';
 import '../widgets/green_background.dart';
 import 'history_page.dart';
 import 'manual_page.dart';
@@ -37,18 +38,33 @@ class _HomeShellState extends State<HomeShell> {
       const ManualPage(),
     ];
     return Scaffold(
-      body: GreenBackground(child: pages[_tab]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        backgroundColor: const Color(0xFF10271D),
-        indicatorColor: kAccent.withValues(alpha: 0.3),
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(
-              icon: Icon(Icons.qr_code_scanner), label: 'Scan'),
-          NavigationDestination(icon: Icon(Icons.history), label: 'History'),
-          NavigationDestination(icon: Icon(Icons.keyboard), label: 'Manual'),
-        ],
+      body: GreenBackground(
+        child: Column(
+          children: [
+            Expanded(child: pages[_tab]),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Glass(
+                padding: EdgeInsets.zero,
+                child: NavigationBar(
+                  height: 68,
+                  selectedIndex: _tab,
+                  backgroundColor: Colors.transparent,
+                  indicatorColor: kAccent.withValues(alpha: 0.3),
+                  onDestinationSelected: (i) => setState(() => _tab = i),
+                  destinations: const [
+                    NavigationDestination(
+                        icon: Icon(Icons.qr_code_scanner), label: 'Scan'),
+                    NavigationDestination(
+                        icon: Icon(Icons.history), label: 'History'),
+                    NavigationDestination(
+                        icon: Icon(Icons.keyboard), label: 'Manual'),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

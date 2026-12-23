@@ -19,6 +19,9 @@ class ScanPage extends StatelessWidget {
             backgroundColor: primary ? kAccent : Colors.white10,
             foregroundColor: primary ? kOnAccent : Colors.white,
             padding: const EdgeInsets.all(8),
+            elevation: primary ? 12 : 0,
+            shadowColor: kAccent,
+            side: primary ? null : const BorderSide(color: Color(0x996EE7B7)),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32),
             ),
@@ -50,7 +53,22 @@ class ScanPage extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Column(
                     children: [
-                      Icon(Icons.qr_code_scanner, size: 100, color: kAccent),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Color(0x2934D399),
+                          borderRadius: BorderRadius.all(Radius.circular(40)),
+                          border: Border.fromBorderSide(
+                              BorderSide(color: Color(0x736EE7B7))),
+                          boxShadow: [
+                            BoxShadow(color: Color(0x4D34D399), blurRadius: 48),
+                          ],
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(30),
+                          child: Icon(Icons.qr_code_scanner,
+                              size: 80, color: Color(0xFFD1FAE5)),
+                        ),
+                      ),
                       SizedBox(height: 20),
                       Text('MadeWhere',
                           style: TextStyle(

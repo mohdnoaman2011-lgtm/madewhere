@@ -13,7 +13,15 @@ class HistoryPage extends StatelessWidget {
         if (codes.isEmpty) {
           return const Center(child: Text('امسح منتجًا ليظهر هنا'));
         }
-        return ListView.separated(
+        return Column(
+          children: [
+            TextButton.icon(
+              onPressed: clearHistory,
+              icon: const Icon(Icons.delete_outline),
+              label: const Text('مسح السجل'),
+            ),
+            Expanded(
+              child: ListView.separated(
           padding: const EdgeInsets.all(20),
           itemCount: codes.length,
           separatorBuilder: (_, __) => const SizedBox(height: 12),
@@ -29,6 +37,9 @@ class HistoryPage extends StatelessWidget {
               onTap: () => openResult(context, codes[i]),
             ),
           ),
+        ),
+            ),
+          ],
         );
       },
     );

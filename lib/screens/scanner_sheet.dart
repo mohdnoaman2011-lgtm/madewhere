@@ -40,13 +40,43 @@ class _ScannerSheetState extends State<ScannerSheet> {
             child: SizedBox(
               height: 270,
               width: double.infinity,
-              child: MobileScanner(
-                controller: _controller,
-                onDetect: _onDetect,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  MobileScanner(
+                    controller: _controller,
+                    onDetect: _onDetect,
+                  ),
+                  IgnorePointer(
+                    child: Center(
+                      child: Container(
+                        width: 280,
+                        height: 180,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                              color: const Color(0xFF34D399), width: 3),
+                        ),
+                        child: const Center(
+                          child: Divider(
+                              color: Color(0xFF34D399),
+                              thickness: 2,
+                              indent: 16,
+                              endIndent: 16),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
           const SizedBox(height: 12),
+          IconButton(
+            tooltip: 'الفلاش',
+            icon: const Icon(Icons.flash_on),
+            onPressed: _controller.toggleTorch,
+          ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('إلغاء'),
