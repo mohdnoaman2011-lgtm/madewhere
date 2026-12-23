@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
+import 'core/history.dart';
 import 'core/theme.dart';
 import 'screens/home_shell.dart';
 
-void main() => runApp(const MadeWhereApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadHistory();
+  runApp(const MadeWhereApp());
+}
 
 class MadeWhereApp extends StatelessWidget {
   const MadeWhereApp({super.key});
