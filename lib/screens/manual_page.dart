@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/barcode.dart';
 import '../core/history.dart';
 import '../widgets/glass.dart';
+import '../core/lang.dart';
 
 class ManualPage extends StatefulWidget {
   const ManualPage({super.key});
@@ -18,7 +19,7 @@ class _ManualPageState extends State<ManualPage> {
   void _search() {
     final code = _input.text.trim();
     final valid = isValidBarcode(code);
-    setState(() => _error = valid ? null : 'تحقق من الرقم المكتوب');
+    setState(() => _error = valid ? null : tr('Check the number', 'تحقق من الرقم المكتوب'));
     if (valid) openResult(context, code);
   }
 
@@ -32,7 +33,7 @@ class _ManualPageState extends State<ManualPage> {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Glass(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -45,13 +46,13 @@ class _ManualPageState extends State<ManualPage> {
                 maxLength: 13,
                 onSubmitted: (_) => _search(),
                 decoration: InputDecoration(
-                  labelText: 'رقم الباركود',
+                  labelText: tr('Barcode number', 'رقم الباركود'),
                   errorText: _error,
-                  border: const OutlineInputBorder(),
+                  border: OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: _search, child: const Text('بحث')),
+              SizedBox(height: 12),
+              FilledButton(onPressed: _search, child: Text(tr('Search', 'بحث'))),
             ],
           ),
         ),

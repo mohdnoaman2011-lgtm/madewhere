@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/history.dart';
+import '../core/lang.dart';
 
 class HistoryPage extends StatelessWidget {
   const HistoryPage({super.key});
@@ -11,20 +12,20 @@ class HistoryPage extends StatelessWidget {
       valueListenable: history,
       builder: (context, codes, _) {
         if (codes.isEmpty) {
-          return const Center(child: Text('امسح منتجًا ليظهر هنا'));
+          return Center(child: Text(tr('Scan a product to see it here', 'امسح منتجًا ليظهر هنا')));
         }
         return Column(
           children: [
             TextButton.icon(
               onPressed: clearHistory,
-              icon: const Icon(Icons.delete_outline),
-              label: const Text('مسح السجل'),
+              icon: Icon(Icons.delete_outline),
+              label: Text(tr('Clear history', 'مسح السجل')),
             ),
             Expanded(
               child: ListView.separated(
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.all(20),
           itemCount: codes.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 12),
+          separatorBuilder: (_, __) => SizedBox(height: 12),
           itemBuilder: (context, i) => Material(
             color: Colors.white10,
             borderRadius: BorderRadius.circular(20),

@@ -4,6 +4,7 @@ import '../core/barcode.dart';
 import '../core/theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/green_background.dart';
+import '../core/lang.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({super.key, required this.code});
@@ -18,34 +19,39 @@ class ResultScreen extends StatelessWidget {
       body: GreenBackground(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: EdgeInsets.all(20),
             child: Glass(
               child: Column(
                 children: [
                   Text(country?.flag ?? '🏳️',
-                      style: const TextStyle(fontSize: 80)),
+                      style: TextStyle(fontSize: 80)),
                   if (isBarcode) ...[
-                    const Text('بلد تسجيل الباركود',
+                    Text(tr('Barcode registered in', 'بلد تسجيل الباركود'),
                         style: TextStyle(color: kAccent)),
-                    Text(country?.name ?? 'غير معروف',
+                    Text(
+                        country == null
+                            ? tr('Unknown', 'غير معروف')
+                            : tr(countryNamesEn[country.flag] ?? country.name,
+                                country.name),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 34, fontWeight: FontWeight.bold)),
-                    const Divider(height: 32),
-                    Text('الرمز: $code'),
-                    const SizedBox(height: 8),
-                    const Text('قد يختلف بلد التسجيل عن بلد التصنيع.',
+                    Divider(height: 32),
+                    Text('${tr('Code', 'الرمز')}: $code'),
+                    SizedBox(height: 8),
+                    Text(tr('It may differ from the country of manufacture.',
+                        'قد يختلف بلد التسجيل عن بلد التصنيع.'),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: kMuted, fontSize: 13)),
                   ] else ...[
-                    const Text('محتوى الرمز'),
-                    const SizedBox(height: 8),
+                    Text(tr('Code content', 'محتوى الرمز')),
+                    SizedBox(height: 8),
                     SelectableText(code, textDirection: TextDirection.ltr),
                   ],
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   FilledButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('فحص منتج آخر'),
+                    child: Text(tr('Scan another product', 'فحص منتج آخر')),
                   ),
                 ],
               ),
