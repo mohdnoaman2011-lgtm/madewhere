@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const kBg = Color(0xFF06170F);
-const kAccent = Color(0xFF34D399);
-const kOnAccent = Color(0xFF052E1C);
-const kMuted = Color(0xFFB7CCC2);
+const kBg = Color(0xFF061624);
+const kAccent = Color(0xFF38BDF8);
+const kOnAccent = Color(0xFF04243A);
+const kMuted = Color(0xFFB6CBDD);
