@@ -34,23 +34,21 @@ class ScanPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.all(20),
-        child: Column(
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: IconButton.filledTonal(
-                tooltip: tr('العربية', 'English'),
-                icon: Icon(Icons.language),
-                onPressed: toggleLanguage,
-              ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 8, 20, 14),
+      child: Column(
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: IconButton.filledTonal(
+              tooltip: tr('العربية', 'English'),
+              icon: Icon(Icons.language),
+              onPressed: toggleLanguage,
             ),
-            SizedBox(height: 14),
-            AspectRatio(
-              aspectRatio: 1,
-              child: Glass(
+          ),
+          SizedBox(height: 12),
+          Expanded(
+            child: Glass(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Column(
@@ -82,13 +80,12 @@ class ScanPage extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            SizedBox(height: 14),
-            _tile(Icons.qr_code_scanner, tr('Start Scanning', 'ابدأ المسح'), onScan, true),
-            SizedBox(height: 14),
-            _tile(Icons.keyboard, tr('Enter Manually', 'إدخال يدوي'), onManual, false),
-          ],
-        ),
+          ),
+          SizedBox(height: 14),
+          _tile(Icons.qr_code_scanner, tr('Start Scanning', 'ابدأ المسح'), onScan, true),
+          SizedBox(height: 14),
+          _tile(Icons.keyboard, tr('Enter Manually', 'إدخال يدوي'), onManual, false),
+        ],
       ),
     );
   }
