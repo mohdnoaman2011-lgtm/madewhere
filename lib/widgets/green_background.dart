@@ -30,9 +30,9 @@ class GreenBackground extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          _glow(const Alignment(2.2, -0.7), const Color(0x8C10B981)),
-          _glow(const Alignment(-2.4, 0.3), const Color(0x662DD4BF)),
-          _glow(const Alignment(1.6, 1.2), const Color(0x4484CC16)),
+          _glow(const Alignment(2.2, -0.7), const Color(0x8C0EA5E9)),
+          _glow(const Alignment(-2.4, 0.3), const Color(0x666366F1)),
+          _glow(const Alignment(1.6, 1.2), const Color(0x4422D3EE)),
           SafeArea(child: child),
         ],
       ),
